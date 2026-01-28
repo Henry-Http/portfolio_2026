@@ -1,23 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import Typed from "typed.js";
 
-import img1 from "../../assets/images/Henry-photo.jpg";
-import img2 from "../../assets/images/Travel.jpg";
-import img3 from "../../assets/images/cool-guy.jpg";
-import img4 from "../../assets/images/goofball.jpg";
-
-const images = [img1, img2, img3, img4];
+import img1 from "../../assets/images/Henry-photo.png";
 
 const SectionTwo = () => {
   const typedRef = useRef(null);
-  const trackRef = useRef(null);
-
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const slideCount = images.length;
 
   useEffect(() => {
     const typed = new Typed(typedRef.current, {
-      strings: ["Frontend Dev", "QA Engineer", "Husband", "Father", "Goofball"],
+      strings: ["Frontend Dev", "QA Engineer"],
       typeSpeed: 100,
       backSpeed: 100,
       backDelay: 1200,
@@ -27,38 +18,18 @@ const SectionTwo = () => {
     return () => typed.destroy();
   }, []);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => prev + 1);
-    }, 3000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    if (currentIndex === slideCount) {
-      track.style.transition = "none";
-      setCurrentIndex(0);
-
-      track.offsetHeight;
-
-      track.style.transition = "transform 0.7s ease-in-out";
-    }
-  }, [currentIndex, slideCount]);
-
   return (
     <div>
       <div
         id="page"
-        className="bg-black text-white h-[calc(100vh-80px)] flex items-center px-20"
+        className="bg-black text-white h-[calc(100vh-80px)] flex items-center px-20 overflow-hidden"
       >
-        <div className="w-1/2">
-          <h1 className="text-[50px] mb-4">Hi, my name is Henry,</h1>
+        <div className="md:w-1/2 md:z-10">
+          <h1 className="md:text-[50px] mb-4 font-bold">
+            Hi, my name is Henry,
+          </h1>
 
-          <p className="text-[70px] leading-tight">
+          <p className="md:text-[70px] leading-tight">
             I'm a{" "}
             <span
               ref={typedRef}
@@ -67,29 +38,39 @@ const SectionTwo = () => {
           </p>
         </div>
 
+        {/* Carousel Container */}
         <div
           id="carousel"
-          className="w-1/2 overflow-hidden flex justify-center"
+          className="hidden  w-1/2 relative md:flex justify-center items-center h-full mt-30"
         >
-          <div
-            ref={trackRef}
-            className="flex transition-transform duration-700 ease-in-out"
-            style={{
-              transform: `translateX(-${currentIndex * 100}%)`,
-            }}
-          >
-            {[...images, ...images].map((img, index) => (
-              <div
-                key={index}
-                className="w-full flex-shrink-0 flex justify-center px-6"
-              >
+          <div className="absolute inset-0 flex justify-center items-center pointer-events-none">
+            <div className="absolute w-[600px] h-[600px] border-2 border-dashed border-cyan-500/20 rounded-full animate-spin-slow" />
+
+            <div className="absolute w-[480px] h-[480px] border border-fuchsia-500/30 rounded-full animate-spin-reverse">
+              <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-fuchsia-400 rounded-full shadow-[0_0_25px_#d946ef]" />
+              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-cyan-400 rounded-full shadow-[0_0_25px_#22d3ee]" />
+            </div>
+
+            <div
+              className="absolute w-[340px] h-[340px] border border-amber-400/20 rounded-full animate-spin-slow"
+              style={{ animationDuration: "40s" }}
+            >
+              <div className="absolute top-1/2 -left-1 w-3 h-3 bg-amber-400 rounded-full shadow-[0_0_15px_#fbbf24]" />
+              <div className="absolute top-1/2 -right-1 w-3 h-3 bg-emerald-400 rounded-full shadow-[0_0_15px_#34d399]" />
+            </div>
+
+            <div className="absolute w-[300px] h-[300px] bg-blue-600/10 blur-[100px] rounded-full" />
+          </div>
+
+          <div className="w-full overflow-hidden z-10">
+            <div>
+              <div className="w-full flex-shrink-0 flex justify-center px-6">
                 <img
-                  src={img}
-                  alt={`slide-${index}`}
-                  className="w-full max-w-[400px] rounded-xl h-[500px] object-cover  mt-30 me-"
+                  src={img1}
+                  className="w-full max-w-[390px] rounded-2xl h-[500px] object-cover shadow-2xl border-[10px] border-white"
                 />
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </div>
